@@ -309,10 +309,10 @@ def main(args=None):
                     if type(value) is datetime.datetime:
                         kwargs[key] = value.strftime('%Y-%m-%d')
                 if args.copy:
-                    filename = args.filename.format(**kwargs)
+                    filename = args.filename.format(**kwargs).replace("/", "_")
                     shutil.copyfile(f.name, join(args.copy, filename))
                 if args.move:
-                    filename = args.filename.format(**kwargs)
+                    filename = args.filename.format(**kwargs).replace("/", "_")
                     shutil.move(f.name, join(args.move, filename))
             f.close()
         except Exception as e:
